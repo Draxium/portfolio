@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contacter SENAM DORIAN AGAGAH NANA.">
+  <title>Contact - SENAM DORIAN AGAGAH NANA</title>
+  <!-- Feuille de style unique du site -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <div class="entete">
+      <span class="logo">SENAM DORIAN AGAGAH NANA</span>
+      <nav aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="parcours.html">Mon parcours</a></li>
+          <li><a href="contact.html" class="actif" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Me contacter</h1>
+
+    <div class="contact-mise-en-page">
+
+      <!-- Formulaire : l'envoi ouvre le logiciel de messagerie (sans JavaScript) -->
+      <form action="mailto:doriannana88@gmail.com" method="post" enctype="text/plain">
+        <div class="champ">
+          <label for="nom">Nom</label>
+          <input type="text" id="nom" name="nom" required>
+        </div>
+
+        <div class="champ">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+
+        <div class="champ">
+          <label for="objet">Objet</label>
+          <select id="objet" name="objet" required>
+            <option value="">Choisissez un objet</option>
+            <option value="question">Me poser une question</option>
+            <option value="projet">Me proposer un projet</option>
+            <option value="autre">Autre</option>
+          </select>
+        </div>
+
+        <div class="champ">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" required></textarea>
+        </div>
+
+        <button type="submit">Envoyer</button>
+      </form>
+
+      <!-- Coordonnées -->
+      <aside class="coordonnees">
+        <h2>Mes coordonnées</h2>
+        <ul>
+          <li>E-mail : <a href="mailto:doriannana88@gmail.com">doriannana88@gmail.com</a></li>
+          <li>Établissement : INPTIC</li>
+          <li><a href="https://github.com/repos" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </aside>
+
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 SENAM DORIAN AGAGAH NANA - <a href="mailto:doriannana88@gmail.com">doriannana88@gmail.com</a></p>
+  </footer>
+
+</body>
+</html>
