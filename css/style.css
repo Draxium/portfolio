@@ -1,0 +1,456 @@
+/* ==========================================================
+   Portfolio - SENAM DORIAN AGAGAH NANA
+   Feuille de style unique reliée aux 3 pages
+   ========================================================== */
+
+/* ---------- 1. Variables (couleurs déclarées une seule fois) ---------- */
+:root {
+  --vert: #0f5b45;          /* couleur principale */
+  --vert-fonce: #0a3d2e;    /* survol, pied de page */
+  --jaune: #f2b705;         /* accent, boutons */
+  --bleu: #1d4e89;          /* liens et détails */
+  --fond: #f3f6f4;          /* fond des pages */
+  --carte: #ffffff;         /* fond des cartes */
+  --texte: #16231f;         /* texte principal */
+  --texte-doux: #4d5f58;    /* texte secondaire */
+  --bordure: #d5dfda;
+  --rayon: 12px;
+  --police-titre: Georgia, "Times New Roman", serif;
+  --police-texte: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* ---------- 2. Base ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--police-texte);
+  line-height: 1.6;
+  color: var(--texte);
+  background-color: var(--fond);
+}
+
+h1, h2, h3 {
+  font-family: var(--police-titre);
+  line-height: 1.2;
+  margin: 0 0 0.6rem;
+}
+
+h1 { font-size: 2.4rem; }
+h2 { font-size: 1.6rem; color: var(--vert); }
+h3 { font-size: 1.2rem; }
+
+p { margin: 0 0 1rem; }
+
+a {
+  color: var(--bleu);
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: var(--vert);
+}
+
+:focus-visible {
+  outline: 3px solid var(--jaune);
+  outline-offset: 2px;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+
+section {
+  margin-bottom: 2.5rem;
+}
+
+/* ---------- 3. En-tête et menu (Flexbox) ---------- */
+header {
+  background-color: var(--vert);
+  color: #fff;
+  border-bottom: 5px solid var(--jaune);
+}
+
+.entete {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0.9rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-family: var(--police-titre);
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 0.5rem;
+}
+
+nav a {
+  display: block;
+  padding: 0.5rem 1rem;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 999px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+nav a:hover {
+  background-color: var(--vert-fonce);
+  color: var(--jaune);
+}
+
+/* Page active */
+nav a.actif {
+  background-color: var(--jaune);
+  color: var(--texte);
+  font-weight: bold;
+}
+
+/* ---------- 4. Boutons ---------- */
+.bouton,
+button {
+  display: inline-block;
+  padding: 0.75rem 1.6rem;
+  font-family: var(--police-texte);
+  font-size: 1rem;
+  font-weight: bold;
+  color: var(--texte);
+  background-color: var(--jaune);
+  border: 2px solid var(--jaune);
+  border-radius: 999px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.bouton:hover,
+button:hover {
+  background-color: var(--vert);
+  border-color: var(--vert);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* ---------- 5. Accueil : présentation ---------- */
+.presentation {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  padding: 1rem 0 1.5rem;
+}
+
+.presentation img {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 6px solid var(--jaune);
+  flex-shrink: 0;
+}
+
+.metier {
+  color: var(--bleu);
+  font-weight: bold;
+  margin-bottom: 0.4rem;
+}
+
+.accroche {
+  font-size: 1.15rem;
+  color: var(--texte-doux);
+  max-width: 55ch;
+}
+
+/* ---------- 6. Accueil : les 3 cartes (Grid) ---------- */
+.cartes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.carte {
+  background-color: var(--carte);
+  border: 1px solid var(--bordure);
+  border-top: 5px solid var(--vert);
+  border-radius: var(--rayon);
+  padding: 1.5rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-top-color 0.3s ease;
+}
+
+.carte:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 24px rgba(15, 91, 69, 0.18);
+  border-top-color: var(--jaune);
+}
+
+.carte .icone {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.carte p {
+  margin: 0;
+  color: var(--texte-doux);
+}
+
+/* ---------- 7. Parcours : tableau ---------- */
+.zone-tableau {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--carte);
+  border-radius: var(--rayon);
+  overflow: hidden;
+}
+
+caption {
+  text-align: left;
+  padding-bottom: 0.6rem;
+  color: var(--texte-doux);
+}
+
+th, td {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--bordure);
+}
+
+thead th {
+  background-color: var(--vert);
+  color: #fff;
+}
+
+tbody tr {
+  transition: background-color 0.3s ease;
+}
+
+tbody tr:hover {
+  background-color: #e7f0ec;
+}
+
+/* ---------- 8. Parcours : compétences et intérêts ---------- */
+.competences {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.competences li {
+  background-color: var(--carte);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  padding: 0.9rem 1.1rem;
+}
+
+.competences label {
+  display: flex;
+  justify-content: space-between;
+  font-weight: bold;
+  margin-bottom: 0.4rem;
+}
+
+progress {
+  width: 100%;
+  height: 14px;
+  border: none;
+  border-radius: 999px;
+  overflow: hidden;
+  background-color: var(--bordure);
+  accent-color: var(--vert);
+}
+
+progress::-webkit-progress-bar {
+  background-color: var(--bordure);
+}
+
+progress::-webkit-progress-value {
+  background-color: var(--vert);
+}
+
+progress::-moz-progress-bar {
+  background-color: var(--vert);
+}
+
+.interets {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.interets li {
+  background-color: var(--carte);
+  border: 1px solid var(--bordure);
+  border-radius: 999px;
+  padding: 0.4rem 1rem;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.interets li:hover {
+  background-color: var(--vert);
+  color: #fff;
+}
+
+/* ---------- 9. Contact : formulaire et coordonnées ---------- */
+.contact-mise-en-page {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+form {
+  flex: 2;
+  background-color: var(--carte);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  padding: 1.5rem;
+}
+
+.champ {
+  margin-bottom: 1.1rem;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 0.3rem;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  font-family: var(--police-texte);
+  font-size: 1rem;
+  color: var(--texte);
+  background-color: #fff;
+  border: 2px solid var(--bordure);
+  border-radius: 8px;
+  transition: border-color 0.3s ease;
+}
+
+input:hover,
+select:hover,
+textarea:hover,
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--vert);
+}
+
+textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.coordonnees {
+  flex: 1;
+  background-color: var(--carte);
+  border: 1px solid var(--bordure);
+  border-top: 5px solid var(--jaune);
+  border-radius: var(--rayon);
+  padding: 1.5rem;
+}
+
+.coordonnees ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.coordonnees li {
+  margin-bottom: 0.6rem;
+}
+
+/* ---------- 10. Pied de page ---------- */
+footer {
+  background-color: var(--vert-fonce);
+  color: #fff;
+  text-align: center;
+  padding: 1.2rem 1rem;
+}
+
+footer p {
+  margin: 0;
+}
+
+footer a {
+  color: var(--jaune);
+}
+
+footer a:hover {
+  color: #fff;
+}
+
+/* ---------- 11. Responsive : téléphone ---------- */
+@media (max-width: 768px) {
+  h1 { font-size: 1.9rem; }
+
+  .entete {
+    flex-direction: column;
+  }
+
+  nav ul {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .presentation {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .presentation img {
+    width: 160px;
+    height: 160px;
+  }
+
+  /* Les cartes passent l'une sous l'autre */
+  .cartes {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-mise-en-page {
+    flex-direction: column;
+  }
+
+  form,
+  .coordonnees {
+    width: 100%;
+  }
+}
+
+/* Respect des préférences de mouvement réduit */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
